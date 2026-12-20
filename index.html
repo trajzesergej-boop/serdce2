@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150a13">
+<title>Тайное сердце — фокус для телефона</title>
+<style>
+:root{
+  --bg:#150a13;--bg2:#1e0d1c;--surface:rgba(36,18,38,.93);--surface2:#2d1730;--surface3:#3a1d3c;
+  --line:#4a2545;--line-gold:rgba(217,164,65,.3);
+  --ruby:#ff2e63;--ruby2:#ff5c8a;--gold:#f5b942;--gold2:#ffd98a;--magenta:#ff4fd8;--violet:#a06bff;--azure:#35c7ff;--lime:#a8ff3e;
+  --ok:#3ddc97;--warn:#ffb020;--danger:#ff4757;--info:#4fc3f7;
+  --text:#f8eef4;--muted:#c9aec4;--dim:#9a7f9b;
+  --grad:linear-gradient(135deg,#ff2e63,#ff4fd8 55%,#f5b942);
+  --display:Georgia,'Times New Roman',serif;--ui:system-ui,'Segoe UI',Roboto,sans-serif;
+  --topbar:58px;--arPanel:clamp(196px,30dvh,250px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--ruby) var(--bg2)}
+html::-webkit-scrollbar{width:11px}
+html::-webkit-scrollbar-track{background:var(--bg2)}
+html::-webkit-scrollbar-thumb{background:linear-gradient(var(--ruby),var(--gold));border-radius:99px;border:2px solid var(--bg2)}
+html::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--ruby2),var(--gold2))}
+body{font-family:var(--ui);color:var(--text);background:var(--bg);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body.mode-ar{overflow:hidden}
+::selection{background:var(--ruby);color:#fff}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-aurora{position:absolute;inset:-15%;will-change:transform;
+  background:radial-gradient(42% 34% at 16% 20%,rgba(255,46,99,.2),transparent 70%),
+  radial-gradient(38% 30% at 84% 12%,rgba(160,107,255,.18),transparent 70%),
+  radial-gradient(46% 40% at 72% 88%,rgba(255,79,216,.13),transparent 70%),
+  radial-gradient(30% 26% at 10% 80%,rgba(245,185,66,.1),transparent 70%),
+  linear-gradient(160deg,#1c0d1a,#150a13 55%,#120812);
+  animation:aurora 28s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:rotate(2.5deg) scale(1.05);filter:hue-rotate(-9deg)}}
+.bg-grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bg-hearts span{position:absolute;font-family:var(--display);opacity:.08;filter:blur(3px);animation:floaty 70s linear infinite alternate;will-change:transform}
+.bg-hearts span:nth-child(1){left:5%;top:14%;font-size:66px;color:var(--ruby)}
+.bg-hearts span:nth-child(2){left:80%;top:9%;font-size:34px;color:var(--gold);animation-duration:55s}
+.bg-hearts span:nth-child(3){left:66%;top:72%;font-size:90px;color:var(--magenta);opacity:.05;animation-duration:88s}
+.bg-hearts span:nth-child(4){left:18%;top:78%;font-size:46px;color:var(--violet);animation-duration:62s}
+.bg-hearts span:nth-child(5){left:90%;top:50%;font-size:26px;color:var(--ruby2);animation-duration:48s}
+@keyframes floaty{to{transform:translate(4vw,-6vh) rotate(16deg)}}
+body.mode-ar .bg{display:none}
+header{position:fixed;top:0;left:0;right:0;height:var(--topbar);z-index:40;display:flex;align-items:center;gap:10px;padding:0 14px;
+  background:linear-gradient(180deg,rgba(28,12,26,.94),rgba(28,12,26,.82));backdrop-filter:blur(12px);border-bottom:1px solid var(--line-gold)}
+body.mode-ar header{display:none}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--text)}
+.brand .ic{width:23px;height:23px;color:var(--ruby);animation:beat 1.9s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(1)}36%{transform:scale(1.1)}48%{transform:scale(1)}}
+.brand b{font:italic 600 17px var(--display);letter-spacing:.3px;white-space:nowrap}
+nav{display:flex;gap:2px;margin:0 auto}
+nav a{display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid transparent;transition:.2s;white-space:nowrap}
+nav a i{font-style:normal;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--surface3);color:var(--gold2);transition:.2s}
+nav a:hover{color:var(--text);border-color:var(--line)}
+nav a.act{color:var(--gold2);border-color:var(--line-gold);background:var(--surface2)}
+nav a.done i{background:var(--ok);color:#0c2a1e}
+.hbtns{display:flex;gap:7px;margin-left:auto}
+nav~.hbtns{margin-left:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text);
+  border-radius:12px;padding:11px 16px;font:600 13.5px var(--ui);cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s;user-select:none;text-decoration:none}
+.btn:hover{border-color:var(--gold);box-shadow:0 0 16px rgba(245,185,66,.22);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:17px;height:17px;flex:0 0 auto}
+.btn-icon{width:40px;height:40px;padding:0;border-radius:11px}
+.btn-primary{background:var(--grad);color:#2a0812;border:none;font-weight:800;box-shadow:0 4px 20px rgba(255,46,99,.35)}
+.btn-primary:hover{box-shadow:0 6px 28px rgba(255,79,216,.5)}
+.btn-primary .ic{color:#2a0812}
+.btn-big{padding:15px 24px;font-size:15.5px;border-radius:14px}
+.btn.on{border-color:var(--gold);color:var(--gold2)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:calc(var(--topbar) + 26px) 18px 40px}
+section{scroll-margin-top:calc(var(--topbar) + 16px)}
+#hero{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;align-items:start;margin-bottom:34px}
+.hero-copy{padding-top:8px;animation:rise .7s .05s both}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--line-gold);border-radius:999px;padding:6px 13px;margin-bottom:16px;background:rgba(245,185,66,.06)}
+.kicker .ic{width:13px;height:13px}
+h1{font:italic 600 clamp(30px,4.4vw,46px)/1.12 var(--display);margin-bottom:14px}
+h1 em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:15px;line-height:1.7;color:var(--muted);max-width:52ch;margin-bottom:16px}
+.lede b{color:var(--text)}
+.env{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.env span{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--muted)}
+.env span .ic{width:14px;height:14px}
+.env span.good{border-color:rgba(61,220,151,.45);color:var(--ok)}
+.env span.bad{border-color:rgba(255,176,32,.5);color:var(--gold2)}
+#camLine{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:14px}
+#camLine .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+#camLine.work .dot{background:var(--warn);animation:blink 1s infinite}
+#camLine.ready .dot{background:var(--ok)}
+#camLine.err .dot{background:var(--danger)}
+@keyframes blink{50%{opacity:.25}}
+#camBar{flex:1;max-width:130px;height:5px;border-radius:99px;background:var(--surface3);overflow:hidden;display:none}
+#camLine.work #camBar{display:block}
+#camBar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+#readyBanner{display:none;border-radius:16px;padding:16px;border:1px solid var(--line-gold);background:linear-gradient(150deg,rgba(61,220,151,.1),rgba(45,23,48,.9));animation:rise .6s both}
+#readyBanner.show{display:block}
+#readyBanner.warn{background:linear-gradient(150deg,rgba(255,176,32,.12),rgba(45,23,48,.9));border-color:rgba(255,176,32,.45)}
+#readyBanner.info{background:linear-gradient(150deg,rgba(79,195,247,.1),rgba(45,23,48,.9));border-color:rgba(79,195,247,.4)}
+#rbText{font-size:13.5px;line-height:1.6;margin-bottom:12px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-right{animation:rise .7s .15s both;min-width:0}
+.stage-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line-gold);background:radial-gradient(80% 70% at 50% 30%,#2b1330,#190b17);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 40px rgba(255,46,99,.08)}
+#stage{position:relative;height:min(52vh,430px);touch-action:none;cursor:grab;overflow:hidden}
+#stage.grabbing{cursor:grabbing}
+#stage a-scene,#arStage a-scene{position:absolute!important;inset:0;width:100%!important;height:100%!important}
+#stage video,#arStage video{object-fit:cover}
+.stage-vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(10,3,10,.5);z-index:3}
+#orbitHint{position:absolute;top:10px;left:10px;z-index:4;font-size:11px;color:var(--muted);background:rgba(21,10,19,.65);border:1px solid var(--line);padding:5px 11px;border-radius:999px;pointer-events:none;backdrop-filter:blur(4px)}
+.stage-cap{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:rgba(21,10,19,.6)}
+.stage-cap .ic{width:14px;height:14px;color:var(--gold)}
+#boot{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;padding:20px;background:radial-gradient(60% 50% at 50% 45%,rgba(45,23,48,.88),rgba(21,10,19,.95));transition:opacity .5s}
+#boot.hide{opacity:0;pointer-events:none}
+#boot svg{width:70px;height:70px;color:var(--ruby)}
+#boot svg path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 2.4s ease-in-out infinite}
+@keyframes draw{45%{stroke-dashoffset:0}70%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#bootMsg{font:italic 600 16px var(--display);color:var(--gold2)}
+#bootErr{display:none;max-width:320px;font-size:12.5px;color:var(--muted);line-height:1.6}
+#boot.err #bootErr{display:block}
+#boot.err svg{display:none}
+#controls{margin-top:14px;background:var(--surface);border:1px solid var(--line-gold);border-radius:18px;backdrop-filter:blur(12px);display:flex;flex-direction:column;overflow:hidden}
+.panel-head{display:flex;align-items:center;gap:8px;padding:10px 14px 6px}
+.panel-head h3{font:italic 600 15px var(--display);color:var(--gold2);margin-right:auto}
+.panel-head .btn{padding:7px 11px;font-size:12px;border-radius:9px}
+.panel-head .btn .ic{width:14px;height:14px}
+.panel-scroll{overflow-y:auto;padding:4px 14px 10px;min-height:0;scrollbar-width:thin;scrollbar-color:var(--ruby) var(--surface2)}
+.panel-scroll::-webkit-scrollbar{width:9px}
+.panel-scroll::-webkit-scrollbar-track{background:var(--surface2);border-radius:99px}
+.panel-scroll::-webkit-scrollbar-thumb{background:linear-gradient(var(--ruby),var(--gold));border-radius:99px;border:2px solid var(--surface2)}
+.ctl-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.ctl label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ctl label output{color:var(--gold2);font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;cursor:pointer;background:linear-gradient(90deg,var(--ruby),var(--gold) var(--p,50%),var(--surface3) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold));border:2px solid var(--ruby);box-shadow:0 0 8px rgba(255,46,99,.55);transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--ruby)}
+input[type=range]::-moz-range-track{background:transparent}
+.row-line{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:11px}
+.row-line .lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#swatches{display:flex;gap:8px}
+.sw{width:27px;height:27px;border-radius:50%;border:2px solid transparent;cursor:pointer;position:relative;transition:transform .15s,box-shadow .2s}
+.sw:hover{transform:scale(1.15)}
+.sw.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 12px currentColor}
+.sw.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:900;color:#1c0a14}
+.switch{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted)}
+.switch input{display:none}
+.switch i{width:35px;height:20px;border-radius:99px;background:var(--surface3);border:1px solid var(--line);position:relative;transition:.2s;flex:0 0 auto}
+.switch i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--dim);transition:.2s}
+.switch input:checked+i{background:linear-gradient(90deg,var(--ruby),var(--magenta));border-color:var(--ruby)}
+.switch input:checked+i::after{left:17px;background:#fff}
+.switch input:checked~span{color:var(--text)}
+.panel-actions{display:flex;gap:8px;padding:9px 14px 12px;border-top:1px solid var(--line)}
+.panel-actions .btn{flex:1}
+.steps-head{text-align:center;margin:8px 0 22px}
+.steps-head h2{font:italic 600 clamp(22px,3vw,30px) var(--display)}
+.steps-head p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.step{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;background:linear-gradient(160deg,rgba(45,23,48,.75),rgba(28,13,26,.9));opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s,border-color .3s,box-shadow .3s}
+.step.in{opacity:1;transform:none}
+.step.now{border-color:var(--acc);box-shadow:0 0 26px rgba(255,255,255,.05)}
+.step .num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--ui);color:var(--acc);border:2px solid var(--acc);background:rgba(255,255,255,.04)}
+.step h2{font:italic 600 21px var(--display);margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step .sub{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.step p,.step li{font-size:13.5px;line-height:1.7;color:var(--muted)}
+.step b{color:var(--text)}
+.step ol{padding-left:19px;display:grid;gap:5px;margin:8px 0}
+.step .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.stchip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.stchip .ic{width:12px;height:12px}
+.stchip.done{border-color:rgba(61,220,151,.5);color:var(--ok);background:rgba(61,220,151,.08)}
+.stchip.now{border-color:var(--acc);color:var(--acc)}
+.pathbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:rgba(21,10,19,.45)}
+.pathbox h5{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pathbox h5 .tag{font-size:9.5px;padding:3px 8px;border-radius:99px;background:rgba(61,220,151,.15);color:var(--ok);border:1px solid rgba(61,220,151,.4)}
+.step code{background:var(--surface3);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--gold2);word-break:break-all}
+.mk-grid{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start;margin-top:6px}
+.mk-grid img{width:100%;border-radius:12px;border:1px solid var(--line-gold);box-shadow:0 12px 40px rgba(255,46,99,.2);display:block}
+.qr-grid{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:6px}
+#qrWrap{width:196px;height:196px;border-radius:16px;border:1px solid var(--line-gold);background:#fff6e6;display:grid;place-items:center;overflow:hidden}
+#qrPh{display:none;width:196px;height:196px;border-radius:16px;border:2px dashed var(--line);place-items:center;text-align:center;padding:18px;font-size:12px;color:var(--dim);line-height:1.6;background:rgba(21,10,19,.4)}
+.linkrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+#linkTxt{font-size:12px;color:var(--gold2);word-break:break-all;max-width:46ch}
+#camDiag{display:none;margin-top:14px;border:1px solid rgba(255,71,87,.45);background:rgba(255,71,87,.07);border-radius:14px;padding:14px 16px}
+#camDiag.show{display:block}
+#camDiag p{font-size:12.5px}
+#camDiag details{margin-top:10px;border:none;background:none}
+#camDiag summary{font-size:12px;padding:6px 0;color:var(--dim)}
+#faq{margin-top:30px}
+#faq h2{font:italic 600 24px var(--display);text-align:center;margin-bottom:16px}
+details{border:1px solid var(--line);border-radius:14px;background:rgba(36,18,38,.7);margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--text)}
+summary::-webkit-details-marker{display:none}
+#faq summary::before{content:'?';flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--gold);border:1.5px solid var(--gold)}
+summary::after{content:'▾';margin-left:auto;color:var(--dim);transition:transform .25s}
+details[open] summary::after{transform:rotate(180deg)}
+details .a{padding:0 16px 15px 50px;font-size:13px;line-height:1.7;color:var(--muted)}
+footer{margin-top:34px;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.8}
+footer .ic{width:12px;height:12px;color:var(--ruby);vertical-align:-2px}
+/* AR */
+#arStage{position:fixed;top:0;left:0;right:0;bottom:var(--arPanel);z-index:30;display:none;background:#000;overflow:hidden}
+body.mode-ar #arStage{display:block}
+#reticle{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;pointer-events:none}
+body.ar-scanning #reticle{display:flex}
+.ret-frame{position:relative;width:min(56vw,250px);aspect-ratio:1000/1414}
+.ret-frame i{position:absolute;width:26px;height:26px;border:3px solid var(--gold);filter:drop-shadow(0 0 6px rgba(245,185,66,.6))}
+.ret-frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.ret-frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+.ret-frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 6px}
+.ret-frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.ret-scan{position:absolute;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,var(--ruby),var(--gold),transparent);animation:scan 2.2s ease-in-out infinite;box-shadow:0 0 12px rgba(255,46,99,.8)}
+@keyframes scan{0%,100%{top:6%}50%{top:92%}}
+#flash{position:absolute;inset:0;z-index:7;pointer-events:none;border:3px solid var(--gold);opacity:0}
+#flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:.9;box-shadow:inset 0 0 90px rgba(245,185,66,.5)}100%{opacity:0}}
+body.mode-ar main{padding:0;max-width:none}
+body.mode-ar .wiz{display:none!important}
+body.mode-ar #hero{display:block;margin:0}
+body.mode-ar .hero-right{animation:none;transform:none}
+body.mode-ar #controls{position:fixed;left:0;right:0;bottom:0;z-index:35;margin:0;border-radius:0;border:none;border-top:1px solid var(--line-gold);height:var(--arPanel)}
+body.mode-ar .panel-scroll{flex:1}
+#arTop{position:fixed;top:0;left:0;right:0;z-index:36;display:none;align-items:center;gap:10px;padding:10px 12px;pointer-events:none}
+body.mode-ar #arTop{display:flex}
+#arTop>*{pointer-events:auto}
+#btnExit{background:rgba(21,10,19,.82);backdrop-filter:blur(6px)}
+#arStatus{margin-left:auto;display:flex;align-items:center;gap:9px;background:rgba(21,10,19,.84);border:1px solid var(--line-gold);border-radius:999px;padding:6px 14px 6px 6px;backdrop-filter:blur(6px);max-width:72vw}
+#arStatus img{width:26px;height:36px;object-fit:cover;border-radius:5px;border:1px solid var(--line-gold)}
+#arStatus .ic{width:20px;height:20px;color:var(--ruby);display:none}
+#arTxt{font-size:12.5px;font-weight:700;color:var(--gold2);line-height:1.35}
+#arStatus.found{border-color:rgba(61,220,151,.55)}
+#arStatus.found img{display:none}
+#arStatus.found .ic{display:block}
+#arStatus.found #arTxt{color:var(--ok)}
+#fsMarker{position:fixed;inset:0;z-index:80;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#fsMarker.open{display:flex}
+#fsMarker img{max-width:96vw;max-height:84dvh;object-fit:contain}
+#fsMarker .hint{font-size:12.5px;color:#d8c8ce;text-align:center;padding:0 16px}
+#fsExit{position:absolute;top:12px;right:12px}
+#toasts{position:fixed;top:calc(var(--topbar) + 10px);left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+body.mode-ar #toasts{top:64px}
+.toast{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line-gold);border-radius:999px;padding:10px 17px;font-size:13px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:toastIn .35s cubic-bezier(.2,1.4,.4,1);max-width:92vw}
+.toast .ic{width:15px;height:15px;color:var(--gold);flex:0 0 auto}
+.toast.ok .ic{color:var(--ok)}.toast.err .ic{color:var(--danger)}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-10px) scale(.94)}}
+@media (max-width:900px){#hero{grid-template-columns:1fr;gap:18px}nav a span{display:none}nav a{padding:7px 9px}.mk-grid{grid-template-columns:140px 1fr}}
+@media (max-width:640px){
+  nav{display:none}
+  main{padding:calc(var(--topbar) + 16px) 12px 34px}
+  #stage{height:min(46vh,360px)}
+  .step{grid-template-columns:44px 1fr;gap:12px;padding:16px 14px}
+  .step .num{width:40px;height:40px;font-size:18px}
+  .step h2{font-size:18px}
+  .mk-grid{grid-template-columns:1fr}.mk-grid img{max-width:200px;margin:0 auto}
+  .qr-grid{grid-template-columns:1fr;justify-items:center;text-align:center}.qr-grid .linkrow{justify-content:center}
+  .brand b{font-size:15px}.ctl-grid{gap:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.bg-aurora,.bg-hearts span,.brand .ic,.ret-scan{animation:none!important}.step{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="mode-preview">
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.9-10-9.2C.4 8.9 1.7 5 5.2 4.1c2-.5 4 .3 5.3 2h3c1.3-1.7 3.3-2.5 5.3-2 3.5.9 4.8 4.8 3.2 7.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1 .5)"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 8V3h10v5M5 8h14a2 2 0 012 2v6h-4v5H7v-5H3v-6a2 2 0 012-2z"/></symbol>
+<symbol id="i-fs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5v5h5M4.5 10a8 8 0 112 6.3"/></symbol>
+<symbol id="i-shot" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 5l1.5-2h5L16 5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5.5 5.5L20 6.5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10.5 18.5h3"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 20h6M12 16v4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 12V5.5a1.5 1.5 0 013 0V11m0-5.5v-1a1.5 1.5 0 013 0V11m0-4.5a1.5 1.5 0 013 0V13m0-3a1.5 1.5 0 013 0v4c0 4-2.5 7-6.5 7S8 18 6.5 15L5 11.5a1.4 1.4 0 012.5-1.2L8 12"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 10V7a4 4 0 018 0v3"/></symbol>
+</svg>
+
+<div class="bg"><div class="bg-aurora" id="bgA"></div><div class="bg-hearts" id="bgH"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div><div class="bg-grain"></div></div>
+
+<header>
+  <a class="brand" href="#hero"><svg class="ic"><use href="#i-heart"/></svg><b>Тайное сердце</b></a>
+  <nav id="navSteps" aria-label="Шаги">
+    <a href="#step1" data-step="1"><i>1</i><span>Интернет</span></a>
+    <a href="#step2" data-step="2"><i>2</i><span>Открытка</span></a>
+    <a href="#step3" data-step="3"><i>3</i><span>Телефон</span></a>
+    <a href="#step4" data-step="4"><i>4</i><span>Фокус</span></a>
+  </nav>
+  <div class="hbtns">
+    <button class="btn btn-icon on" id="btnSound" title="Звук: включён" aria-pressed="true"><svg class="ic"><use href="#i-snd"/></svg></button>
+    <button class="btn btn-primary" id="btnCamTop"><svg class="ic"><use href="#i-cam"/></svg><span id="camTopTxt">Камера</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="hero">
+    <div class="hero-copy wiz">
+      <span class="kicker"><svg class="ic"><use href="#i-spark"/></svg>фокус без приложений</span>
+      <h1>Сердце посреди комнаты.<br><em>Видно только через телефон.</em></h1>
+      <p class="lede">На столе лежит <b>обычная открытка</b>. Наводишь на неё телефон — и над ней вспыхивает <b>живое 3D-сердце</b>: бьётся, светится, кружит искры. Глазами — ничего. Всё работает в браузере.</p>
+      <div class="env">
+        <span id="chipNet"><svg class="ic"><use href="#i-globe"/></svg><em id="chipNetTxt" style="font-style:normal">…</em></span>
+        <span id="chipDev"><svg class="ic"><use href="#i-pc"/></svg><em id="chipDevTxt" style="font-style:normal">…</em></span>
+      </div>
+      <div id="camLine"><span class="dot"></span><span id="camLineTxt">Камера: проверяем…</span><span id="camBar"><i id="camBarI"></i></span></div>
+      <div id="readyBanner">
+        <p id="rbText"></p>
+        <button class="btn btn-primary btn-big" id="rbBtn" style="width:100%"><svg class="ic"><use href="#i-heart"/></svg><span id="rbBtnTxt">Показать сердце</span></button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stage-card wiz" id="stageCard">
+        <div id="stage">
+          <div class="stage-vig"></div>
+          <div id="orbitHint">Потяни — повернуть · колесо / щипок — ближе · двойной тап — сброс</div>
+          <div id="boot">
+            <svg viewBox="0 0 100 100"><path d="M50 84 C22 64 10 46 14 32 C17 21 30 16 40 22 C46 26 49 31 50 34 C51 31 54 26 60 22 C70 16 83 21 86 32 C90 46 78 64 50 84 Z"/></svg>
+            <div id="bootMsg">Зажигаем сердце…</div>
+            <div id="bootErr"></div>
+          </div>
+        </div>
+        <div class="stage-cap"><svg class="ic"><use href="#i-hand"/></svg>Вот что увидит человек через телефон. Это живой пример — покрути его.</div>
+      </div>
+
+      <div id="controls">
+        <div class="panel-head">
+          <h3>Настрой сердце</h3>
+          <button class="btn" id="btnRandom"><svg class="ic"><use href="#i-dice"/></svg>Случайно</button>
+          <button class="btn" id="btnReset"><svg class="ic"><use href="#i-reset"/></svg>Сброс</button>
+        </div>
+        <div class="panel-scroll">
+          <div class="ctl-grid">
+            <div class="ctl"><label>Размер <output id="vSize"></output></label><input type="range" id="sSize" min="0.25" max="1.4" step="0.01"></div>
+            <div class="ctl"><label>Высота <output id="vHeight"></output></label><input type="range" id="sHeight" min="0.15" max="1.3" step="0.01"></div>
+            <div class="ctl"><label>Пульс <output id="vBpm"></output></label><input type="range" id="sBpm" min="40" max="120" step="1"></div>
+            <div class="ctl"><label>Искры <output id="vParticles"></output></label><input type="range" id="sParticles" min="0" max="600" step="10"></div>
+            <div class="ctl"><label>Свечение <output id="vGlow"></output></label><input type="range" id="sGlow" min="0" max="2" step="0.05"></div>
+            <div class="ctl"><label>Вращение <output id="vSpin"></output></label><input type="range" id="sSpin" min="0" max="2" step="0.05"></div>
+          </div>
+          <div class="row-line"><span class="lbl">Цвет</span><div id="swatches" role="radiogroup" aria-label="Цвет сердца"></div></div>
+          <div class="row-line">
+            <label class="switch"><input type="checkbox" id="tMini"><i></i><span>Маленькие сердца вокруг</span></label>
+            <label class="switch"><input type="checkbox" id="tRing"><i></i><span>Светящийся кружок</span></label>
+          </div>
+        </div>
+        <div class="panel-actions"><button class="btn" id="btnShot"><svg class="ic"><use href="#i-shot"/></svg>Снимок на память</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="steps-head wiz"><h2>Четыре шага — и фокус готов</h2><p>Делай по порядку. Всё бесплатно.</p></div>
+
+  <section class="step wiz" id="step1" style="--acc:var(--azure)">
+    <div class="num">1</div>
+    <div>
+      <div class="sub">на компьютере · 3 минуты</div>
+      <h2>Положи эту страницу в интернет <span class="stchip" id="st1"></span></h2>
+      <p>Камера телефона включается <b>только на сайтах</b> с адресом <code>https://…</code>. Если открыть просто файл с компьютера — камера не заработает. Поэтому страницу нужно один раз выложить в интернет.</p>
+      <div class="pathbox">
+        <h5>Способ А — Netlify <span class="tag">проще всего</span></h5>
+        <ol>
+          <li>Нажми <b>«Скачать index.html»</b> ниже — файл сохранится на компьютер.</li>
+          <li>Открой в браузере <code>app.netlify.com/drop</code>.</li>
+          <li><b>Перетащи файл</b> мышкой в окно этого сайта.</li>
+          <li>Появится ссылка вида <code>https://…netlify.app</code> — это твоя страница. (Может попросить бесплатную регистрацию.)</li>
+        </ol>
+      </div>
+      <div class="pathbox">
+        <h5>Способ Б — GitHub Pages <span class="tag">навсегда</span></h5>
+        <ol>
+          <li>На <code>github.com</code>: <b>New repository</b> → имя любое → Create.</li>
+          <li><b>Add file → Upload files</b> → загрузи <code>index.html</code> → Commit.</li>
+          <li><b>Settings → Pages</b> → Branch: <code>main</code> → Save.</li>
+          <li>Через минуту там же появится ссылка <code>https://имя.github.io/репозиторий/</code>.</li>
+        </ol>
+      </div>
+      <div class="actions"><button class="btn btn-primary" id="btnDlPage"><svg class="ic"><use href="#i-dl"/></svg>Скачать index.html</button></div>
+    </div>
+  </section>
+
+  <section class="step wiz" id="step2" style="--acc:var(--gold)">
+    <div class="num">2</div>
+    <div>
+      <div class="sub">открытка-ключ</div>
+      <h2>Приготовь открытку <span class="stchip" id="st2"></span></h2>
+      <div class="mk-grid">
+        <img id="mkImg" alt="Открытка-ключ: звёздное сердце-созвездие">
+        <div>
+          <p>Это <b>ключ от фокуса</b>: телефон узнаёт этот рисунок и рисует поверх него сердце. Глазами — просто открытка со звёздами.</p>
+          <ol>
+            <li><b>Распечатай</b> на половину или четверть листа (A5–A6), бумага не глянцевая.</li>
+            <li><b>Нет принтера?</b> Нажми «Показать на экране» — открытка займёт весь экран ноутбука, телефон увидит её и так.</li>
+            <li><b>Положи в центре комнаты</b> — на стол или пол. Ровный свет, без бликов и сильной тени.</li>
+          </ol>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnMkPng"><svg class="ic"><use href="#i-dl"/></svg>Скачать картинку</button>
+            <button class="btn" id="btnMkPrint"><svg class="ic"><use href="#i-print"/></svg>Распечатать</button>
+            <button class="btn" id="btnMkFs"><svg class="ic"><use href="#i-fs"/></svg>Показать на экране</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step wiz" id="step3" style="--acc:var(--magenta)">
+    <div class="num">3</div>
+    <div>
+      <div class="sub">перенос на телефон</div>
+      <h2>Открой страницу на телефоне <span class="stchip" id="st3"></span></h2>
+      <div class="qr-grid">
+        <div>
+          <div id="qrWrap"><canvas id="qrCanvas" width="180" height="180"></canvas></div>
+          <div id="qrPh">QR-код появится здесь после шага 1 — когда страница будет жить по адресу https://…</div>
+        </div>
+        <div>
+          <p><b>Самый простой путь:</b> открой ссылку из шага 1 на компьютере — здесь появится QR-код. Наведи камеру телефона — страница откроется сама.</p>
+          <p style="margin-top:8px">Или отправь себе ссылку в мессенджер и открой на телефоне в <b>Chrome</b>.</p>
+          <div class="linkrow"><span id="linkTxt"></span><button class="btn" id="btnCopy"><svg class="ic"><use href="#i-copy"/></svg>Скопировать ссылку</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step wiz" id="step4" style="--acc:var(--ruby)">
+    <div class="num">4</div>
+    <div>
+      <div class="sub">финал</div>
+      <h2>Наведи камеру — и покажи сердце <span class="stchip" id="st4"></span></h2>
+      <p>Нажми кнопку. Телефон спросит <b>разрешение на камеру</b> — «Разрешить». Наведи на открытку с <b>25–50 см</b>, води медленно — сердце появится само и забьётся.</p>
+      <p style="margin-top:8px">Задумано как сюрприз: положил открытку, позвал человека, протянул телефон. Снимок момента — кнопка «Снимок на память».</p>
+      <div class="actions"><button class="btn btn-primary btn-big" id="btnStart4"><svg class="ic"><use href="#i-cam"/></svg><span id="s4BtnTxt">Включить камеру</span></button></div>
+      <p id="s4hint" style="margin-top:10px;font-size:12px;color:var(--dim)"></p>
+      <div id="camDiag">
+        <p><b>Камера не смогла подготовиться.</b> Обычно это значит, что не загрузилась библиотека распознавания. Проверь интернет и нажми «Попробовать снова». Живой пример сверху и открытка работают в любом случае.</p>
+        <div class="actions"><button class="btn" id="btnRetry"><svg class="ic"><use href="#i-reset"/></svg>Попробовать снова</button></div>
+        <details><summary>Запасной путь для продвинутых</summary><div class="a" style="padding-left:0">Скомпилируй картинку открытки в файл на официальном компиляторе MindAR (<code>hiukim.github.io/mind-ar-js-doc/tools/compile</code>) и подгрузи сюда: <input type="file" id="fileTargets" accept=".mind" style="margin-top:8px;font-size:12px;color:var(--muted)"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="wiz">
+    <h2>Если что-то не получается</h2>
+    <details><summary>Камера не включается</summary><div class="a">Адрес должен начинаться с <b>https://</b> (шаг 1). Нажми замочек 🔒 слева от адреса → «Камера» → «Разрешить». Обнови страницу. На Android — Chrome.</div></details>
+    <details><summary>Навожу на открытку, а сердце не появляется</summary><div class="a">Добавь света. Открытка не меньше 10 см шириной. Убери блики — не под прямую лампу, не ламинируй. Води телефон медленно, чуть под наклоном, с 25–50 см.</div></details>
+    <details><summary>Долго «готовится»</summary><div class="a">Подготовка камеры идёт отдельно от сердца: телефон один раз учится узнавать открытку, это 5–20 секунд. Прогресс виден в строке «Камера: …» сверху. Сердце в это время уже можно крутить и настраивать.</div></details>
+    <details><summary>Нужен ли интернет на телефоне?</summary><div class="a">Да, чтобы открыть страницу. Дальше всё считается на телефоне: видео никуда не отправляется и не сохраняется.</div></details>
+    <details><summary>А если нет принтера?</summary><div class="a">Не нужен. Шаг 2 → «Показать на экране»: открытка на весь экран ноутбука, яркость на максимум — наводи телефон прямо на экран.</div></details>
+  </section>
+
+  <footer class="wiz">Сделано из одного файла <svg class="ic"><use href="#i-heart"/></svg> A-Frame + MindAR · ничего не устанавливается · видео никуда не уходит</footer>
+</main>
+
+<div id="arStage">
+  <div id="reticle"><div class="ret-frame"><i></i><i></i><i></i><i></i><div class="ret-scan"></div></div></div>
+  <div id="flash"></div>
+</div>
+<div id="arTop">
+  <button class="btn" id="btnExit"><svg class="ic"><use href="#i-x"/></svg>Выйти</button>
+  <div id="arStatus"><img id="arThumb" alt="Открытка"><svg class="ic"><use href="#i-heart"/></svg><span id="arTxt">Наведи камеру на открытку</span></div>
+</div>
+
+<div id="fsMarker"><img id="fsImg" alt="Открытка на весь экран"><div class="hint">Яркость экрана — на максимум · наведи телефон на этот рисунок</div><button class="btn btn-icon" id="fsExit" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+<div id="toasts" aria-live="polite"></div>
+<noscript><div style="position:fixed;inset:0;background:#150a13;color:#f8eef4;display:grid;place-items:center;z-index:99;padding:24px;text-align:center;font-family:sans-serif">Для этого фокуса нужен включённый JavaScript.</div></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js"></script>
+<script>window.__MIND_CORE = window.MINDAR && window.MINDAR.IMAGE;</script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(msg,kind){const t=document.createElement('div');t.className='toast'+(kind?' '+kind:'');
+  t.innerHTML='<svg class="ic"><use href="#i-'+(kind==='err'?'x':kind==='ok'?'check':'heart')+'"/></svg><span></span>';
+  t.lastChild.textContent=msg;$('toasts').appendChild(t);
+  while($('toasts').children.length>3)$('toasts').firstChild.remove();
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320)},3000);}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function nudgeResize(){requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  setTimeout(()=>window.dispatchEvent(new Event('resize')),350);}
+
+const COLORS=[['#ff2e63','Рубин'],['#ff4fd8','Магента'],['#ffb020','Янтарь'],['#ff6b4a','Коралл'],['#35c7ff','Лазурь'],['#a8ff3e','Лайм']];
+const DEFAULTS={size:.62,height:.55,bpm:64,particles:260,glow:1,spin:.5,color:'#ff2e63',mini:true,ring:true};
+const APP={settings:Object.assign({},DEFAULTS),soundOn:true,mode:'preview',arState:'idle',
+  previewScene:null,arScene:null,previewReady:false,
+  targetURL:null,targetState:'idle',targetProgress:0,
+  view:{yaw:.5,pitch:24,dist:2.7,vy:0,vp:0,lastTouch:0},
+  markerURL:'',online:false,mobile:false,firstFound:true,step2done:false};
+APP.online=window.isSecureContext&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+APP.mobile=/Android|iPhone|iPad/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&innerWidth<900);
+try{const s=JSON.parse(localStorage.getItem('secret-heart-v4'));if(s){Object.assign(APP.settings,s.settings||{});
+  APP.soundOn=s.soundOn!==false;APP.firstFound=s.firstFound!==false;APP.step2done=!!s.step2done;}}catch(e){}
+function save(){try{localStorage.setItem('secret-heart-v4',JSON.stringify({settings:APP.settings,soundOn:APP.soundOn,firstFound:APP.firstFound,step2done:APP.step2done}));}catch(e){}}
+APP.audible=()=>APP.soundOn&&!document.hidden&&(APP.mode==='preview'||(APP.mode==='ar'&&APP.arState==='found'));
+function activeScene(){return APP.mode==='ar'?APP.arScene:APP.previewScene;}
+
+/* ---------- звук ---------- */
+const audio={ctx:null,master:null,
+  ensure(){if(this.ctx)return;try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();
+    this.master=this.ctx.createGain();this.master.gain.value=APP.soundOn?.9:0;this.master.connect(this.ctx.destination);}catch(e){}},
+  resume(){this.ensure();if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+  setMuted(m){if(!this.ctx)return;const t=this.ctx.currentTime;this.master.gain.cancelScheduledValues(t);this.master.gain.linearRampToValueAtTime(m?0:.9,t+.15);},
+  thump(){if(!this.ctx||!APP.audible())return;const c=this.ctx,t=c.currentTime;
+    const mk=(f0,f1,at,vol)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';
+      o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+.12);
+      g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.16);
+      o.connect(g);g.connect(this.master);o.start(at);o.stop(at+.2);};
+    mk(58,40,t,.5);mk(50,34,t+.16,.3);},
+  chime(){if(!this.ctx||!APP.soundOn)return;const c=this.ctx,t=c.currentTime;
+    [659.25,830.61,987.77,1975.5].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=i<3?'sine':'triangle';
+      o.frequency.value=f;const at=t+i*.07;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(i<3?.09:.035,at+.015);
+      g.gain.exponentialRampToValueAtTime(.0001,at+.6);o.connect(g);g.connect(this.master);o.start(at);o.stop(at+.7);});},
+  click(){if(!this.ctx||!APP.soundOn)return;const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='square';o.frequency.value=900;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);
+    o.connect(g);g.connect(this.master);o.start(t);o.stop(t+.05);}
+};
+document.addEventListener('pointerdown',()=>audio.resume());
+
+/* ---------- открытка ---------- */
+const MK_W=1000,MK_H=1414;let markerCanvas=null,compileCanvas=null;
+function buildMarker(){
+  const c=document.createElement('canvas');c.width=MK_W;c.height=MK_H;const x=c.getContext('2d');const R=mulberry(20260214);
+  const g=x.createLinearGradient(0,0,0,MK_H);g.addColorStop(0,'#1d0e17');g.addColorStop(.5,'#251127');g.addColorStop(1,'#170a12');
+  x.fillStyle=g;x.fillRect(0,0,MK_W,MK_H);
+  for(let i=0;i<6;i++){const bx=R()*MK_W,by=R()*MK_H,br=120+R()*260;
+    const rg=x.createRadialGradient(bx,by,0,bx,by,br);const col=i%2?'255,79,216':'245,185,66';
+    rg.addColorStop(0,'rgba('+col+',0.06)');rg.addColorStop(1,'rgba('+col+',0)');x.fillStyle=rg;x.fillRect(bx-br,by-br,br*2,br*2);}
+  const star=(cx,cy,r,pts,col,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot||0);x.beginPath();
+    for(let i=0;i<pts*2;i++){const rr=i%2?r*.42:r,a=Math.PI*i/pts-Math.PI/2;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+    x.closePath();x.fillStyle=col;x.fill();x.restore();};
+  const dot=(cx,cy,r,col)=>{x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=col;x.fill();};
+  const crescent=(cx,cy,r,col,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=col;x.fill();
+    x.globalCompositeOperation='destination-out';x.beginPath();x.arc(r*.45,-r*.15,r*.8,0,7);x.fill();x.restore();x.globalCompositeOperation='source-over';};
+  x.strokeStyle='#d9a441';x.lineWidth=4;x.strokeRect(24,24,MK_W-48,MK_H-48);
+  x.strokeStyle='rgba(255,217,138,.75)';x.lineWidth=1.5;x.strokeRect(40,40,MK_W-80,MK_H-80);
+  const corner=(cx,cy,rot,n)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.strokeStyle='#f5b942';x.lineWidth=3;
+    x.beginPath();x.arc(0,0,52,0,Math.PI/2);x.stroke();x.beginPath();x.arc(0,0,34,0,Math.PI/2);x.stroke();
+    for(let i=0;i<n;i++)dot(14+i*16,66,3.4,'#ffd98a');x.restore();};
+  corner(60,60,0,3);corner(MK_W-60,60,Math.PI/2,4);corner(MK_W-60,MK_H-60,Math.PI,5);corner(60,MK_H-60,-Math.PI/2,2);
+  star(118,132,15,5,'#ffd98a',.3);crescent(MK_W-130,140,14,'#ff8fb0',2.4);star(MK_W-120,MK_H-150,12,4,'#f5b942',.8);
+  const pts=[];for(let i=0;i<26;i++){const t=Math.PI*2*i/26;
+    const hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    pts.push([MK_W/2+hx*17+(R()-.5)*7,MK_H*.42-hy*17+(R()-.5)*7]);}
+  x.strokeStyle='rgba(245,185,66,.85)';x.lineWidth=2.2;x.beginPath();
+  pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke();
+  pts.forEach((p,i)=>{const r=5+R()*8;(i%3?star(p[0],p[1],r,4,i%2?'#ffd98a':'#ffffff',R()*3):dot(p[0],p[1],r*.55,'#fff'));});
+  const cols=['#f5b942','#ffd98a','#ff8fb0','#ffffff','#d9a441'];
+  for(let i=0;i<210;i++){const px=70+R()*(MK_W-140),py=90+R()*(MK_H-180);
+    const dx=px-MK_W/2,dy=py-MK_H*.42;if(Math.hypot(dx,dy)<300&&R()<.65)continue;
+    const s=5+R()*11,col=cols[(R()*cols.length)|0],rot=R()*6.28;x.globalAlpha=.5+R()*.5;
+    const k=(R()*6)|0;if(k===0)dot(px,py,s*.4,col);else if(k===1)star(px,py,s,4,col,rot);
+    else if(k===2)star(px,py,s,5,col,rot);else if(k===3){x.save();x.translate(px,py);x.rotate(rot);x.fillStyle=col;x.fillRect(-s*.45,-s*.45,s*.9,s*.9);x.restore();}
+    else if(k===4)crescent(px,py,s*.7,col,rot);else{x.strokeStyle=col;x.lineWidth=2.4;x.beginPath();
+      x.moveTo(px-s*.5,py);x.lineTo(px+s*.5,py);x.moveTo(px,py-s*.5);x.lineTo(px,py+s*.5);x.stroke();}}
+  x.globalAlpha=.3;for(let i=0;i<300;i++)dot(60+R()*(MK_W-120),60+R()*(MK_H-120),1+R()*1.6,'#ffe9c9');
+  x.globalAlpha=1;
+  for(let i=0;i<3;i++){const sx=120+R()*700,sy=120+R()*1050,a=.5+R()*.6,l=60+R()*70;
+    const lg=x.createLinearGradient(sx,sy,sx+Math.cos(a)*l,sy+Math.sin(a)*l);
+    lg.addColorStop(0,'rgba(255,255,255,.9)');lg.addColorStop(1,'rgba(255,255,255,0)');
+    x.strokeStyle=lg;x.lineWidth=2.5;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(a)*l,sy+Math.sin(a)*l);x.stroke();}
+  x.textAlign='center';x.fillStyle='#ffd98a';x.font='700 30px Georgia,serif';
+  const spaced=(txt,cy,ls)=>{let w=0;for(const ch of txt)w+=x.measureText(ch).width+ls;let cx=MK_W/2-w/2;
+    for(const ch of txt){x.fillText(ch,cx+x.measureText(ch).width/2,cy);cx+=x.measureText(ch).width+ls;}};
+  spaced('ТАЙНОЕ ПОСЛАНИЕ',150,10);
+  x.font='italic 44px Georgia,serif';x.fillStyle='#f5b942';x.fillText('здесь оживёт сердце',MK_W/2,MK_H*.70);
+  x.font='26px Georgia,serif';x.fillStyle='rgba(255,217,138,.85)';x.fillText('наведи камеру телефона',MK_W/2,MK_H*.70+52);
+  x.font='22px Georgia,serif';x.fillStyle='rgba(255,143,176,.8)';x.fillText('♥ тайное сердце ♥',MK_W/2,MK_H-84);
+  markerCanvas=c;APP.markerURL=c.toDataURL('image/png');
+  compileCanvas=document.createElement('canvas');compileCanvas.width=640;compileCanvas.height=905;
+  compileCanvas.getContext('2d').drawImage(c,0,0,640,905);
+  $('mkImg').src=APP.markerURL;$('fsImg').src=APP.markerURL;$('arThumb').src=APP.markerURL;
+}
+
+/* ---------- QR ---------- */
+function paintQR(){
+  if(!APP.online){$('qrWrap').style.display='none';$('qrPh').style.display='grid';
+    $('linkTxt').textContent='Ссылка появится после шага 1';$('btnCopy').disabled=true;return;}
+  $('linkTxt').textContent=location.href;
+  try{
+    if(typeof window.qrcode!=='function')throw 0;
+    const qr=window.qrcode(0,'M');qr.addData(location.href);qr.make();
+    const n=qr.getModuleCount(),quiet=4,cell=Math.max(3,Math.floor(180/(n+quiet*2))),size=(n+quiet*2)*cell;
+    const cv=$('qrCanvas');cv.width=size;cv.height=size;const x=cv.getContext('2d');
+    x.fillStyle='#fff6e6';x.fillRect(0,0,size,size);x.fillStyle='#1c0a14';
+    for(let r=0;r<n;r++)for(let col=0;col<n;col++)if(qr.isDark(r,col))x.fillRect((col+quiet)*cell,(r+quiet)*cell,cell,cell);
+  }catch(e){$('qrWrap').style.display='none';$('qrPh').style.display='grid';
+    $('qrPh').textContent='QR нарисовать не удалось — просто скопируй ссылку ниже и открой на телефоне.';}
+}
+
+/* ---------- 3D-компоненты ---------- */
+let componentsRegistered=false;
+function registerComponents(){
+  if(componentsRegistered||!window.AFRAME)return;componentsRegistered=true;
+  const T=AFRAME.THREE;
+  const softTex=(inner,outer)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    const g=x.createRadialGradient(64,64,2,64,64,62);g.addColorStop(0,inner);g.addColorStop(1,outer);
+    x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c);};
+  function heartGeometry(){
+    const s=new T.Shape();s.moveTo(0,-.6);
+    s.bezierCurveTo(-.5,-.25,-.72,.1,-.62,.32);s.bezierCurveTo(-.55,.62,-.18,.62,0,.32);
+    s.bezierCurveTo(.18,.62,.55,.62,.62,.32);s.bezierCurveTo(.72,.1,.5,-.25,0,-.6);
+    const geo=new T.ExtrudeGeometry(s,{depth:.34,bevelEnabled:true,bevelThickness:.11,bevelSize:.1,bevelSegments:4,curveSegments:22});
+    geo.center();geo.computeBoundingBox();const w=geo.boundingBox.max.x-geo.boundingBox.min.x;const f=1/w;geo.scale(f,f,f);return geo;}
+
+  AFRAME.registerComponent('heart-assembly',{
+    init(){
+      this.phase=0;this.burst=0;this.clock=0;this.cachedColor='';this.cachedCount=-1;
+      const S=APP.settings;
+      this.root=new T.Group();this.lift=new T.Group();this.ground=new T.Group();
+      this.root.add(this.lift);this.root.add(this.ground);
+      this.geo=heartGeometry();
+      this.mat=new T.MeshPhysicalMaterial({color:S.color,metalness:.3,roughness:.22,clearcoat:.8,clearcoatRoughness:.25,emissive:S.color,emissiveIntensity:.6});
+      this.spinG=new T.Group();this.lift.add(this.spinG);
+      this.heart=new T.Mesh(this.geo,this.mat);this.heart.rotation.x=Math.PI/2;this.spinG.add(this.heart);
+      this.rimMat=new T.MeshBasicMaterial({color:S.color,transparent:true,opacity:.15,side:T.BackSide,blending:T.AdditiveBlending,depthWrite:false});
+      this.rim=new T.Mesh(this.geo,this.rimMat);this.rim.rotation.x=Math.PI/2;this.rim.scale.setScalar(1.06);this.rim.renderOrder=1;this.spinG.add(this.rim);
+      this.glowTex=softTex('rgba(255,255,255,.9)','rgba(255,255,255,0)');
+      this.glowMat=new T.SpriteMaterial({map:this.glowTex,color:S.color,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false,depthTest:false});
+      this.glow=new T.Sprite(this.glowMat);this.glow.renderOrder=5;this.lift.add(this.glow);
+      this.miniMat=new T.MeshStandardMaterial({color:S.color,emissive:S.color,emissiveIntensity:.9,metalness:.4,roughness:.3});
+      this.minis=[];this.miniG=new T.Group();this.lift.add(this.miniG);
+      for(let i=0;i<5;i++){const m=new T.Mesh(this.geo,this.miniMat);m.scale.setScalar(.11+.02*(i%3));m.rotation.x=Math.PI/2;
+        this.miniG.add(m);this.minis.push({m,a:i*1.256,r:.55+.07*i,sp:.5+.13*i,z:.1+.09*i});}
+      this.pMax=600;this.pGeo=new T.BufferGeometry();
+      this.pPos=new Float32Array(this.pMax*3);this.pCol=new Float32Array(this.pMax*3);this.seeds=[];
+      const R=mulberry(777);for(let i=0;i<this.pMax;i++)this.seeds.push({a:R()*6.28,r:.34+R()*.42,z:R()*1.25,sp:.35+R()*.85});
+      this.pGeo.setAttribute('position',new T.BufferAttribute(this.pPos,3));
+      this.pGeo.setAttribute('color',new T.BufferAttribute(this.pCol,3));
+      this.pTex=softTex('rgba(255,255,255,1)','rgba(255,255,255,0)');
+      this.pMat=new T.PointsMaterial({size:.045,map:this.pTex,transparent:true,opacity:.8,vertexColors:true,blending:T.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+      this.points=new T.Points(this.pGeo,this.pMat);this.points.frustumCulled=false;this.lift.add(this.points);
+      this.ringGeo=new T.TorusGeometry(.52,.012,8,72);
+      this.ringMat=new T.MeshBasicMaterial({color:0xf5b942,transparent:true,opacity:.5,blending:T.AdditiveBlending,depthWrite:false});
+      this.ring=new T.Mesh(this.ringGeo,this.ringMat);this.ring.position.z=.02;this.ground.add(this.ring);
+      this.shTex=softTex('rgba(0,0,0,.85)','rgba(0,0,0,0)');
+      this.shMat=new T.MeshBasicMaterial({map:this.shTex,transparent:true,opacity:.35,depthWrite:false});
+      this.shGeo=new T.PlaneGeometry(1,1);this.shadow=new T.Mesh(this.shGeo,this.shMat);this.shadow.position.z=.004;this.ground.add(this.shadow);
+      this.el.setObject3D('assembly',this.root);this.recolor(S.color);
+    },
+    recolor(c){this.cachedColor=c;const col=new T.Color(c),gold=new T.Color('#f5b942');
+      this.mat.color.set(c);this.mat.emissive.set(c);this.rimMat.color.set(c);this.glowMat.color.set(c);
+      this.miniMat.color.set(c);this.miniMat.emissive.set(c);
+      for(let i=0;i<this.pMax;i++){const cc=i%3===0?gold:col.clone().lerp(gold,.3);
+        this.pCol[i*3]=cc.r;this.pCol[i*3+1]=cc.g;this.pCol[i*3+2]=cc.b;}
+      this.pGeo.attributes.color.needsUpdate=true;},
+    doBurst(){this.burst=1;},
+    tick(t,dt){
+      const S=APP.settings,d=Math.min(dt||16,50)/1000;this.clock+=d;
+      if(S.color!==this.cachedColor)this.recolor(S.color);
+      const prev=this.phase;this.phase=(this.phase+d*S.bpm/60)%1;
+      if(this.phase<prev&&APP.audible())audio.thump();
+      const g=(x,m,s)=>Math.exp(-((x-m)*(x-m))/(2*s*s));
+      let e=g(this.phase,.04,.05)+.55*g(this.phase,.22,.06);if(RM)e*=.5;
+      this.burst*=Math.exp(-d*2.2);
+      this.lift.position.z=S.height;this.lift.scale.setScalar(S.size*(1+.13*e+.1*this.burst));
+      this.spinG.rotation.z+=d*S.spin*1.4;
+      this.mat.emissiveIntensity=.35+1.1*e*S.glow+.6*this.burst;
+      this.rimMat.opacity=(.08+.2*e)*Math.min(S.glow,1.5);
+      this.glowMat.opacity=clamp((.26+.5*e)*S.glow+.35*this.burst,0,1);
+      this.glow.scale.setScalar(2.4*(1+.18*e+.5*this.burst));
+      this.miniG.visible=S.mini;
+      if(S.mini)for(const o of this.minis){o.a+=d*o.sp*(.5+S.spin*.6);
+        o.m.position.set(Math.cos(o.a)*o.r,Math.sin(o.a)*o.r,o.z+.12*Math.sin(this.clock*1.3+o.r*9));o.m.rotation.z=-o.a;}
+      const n=S.particles|0;
+      if(n!==this.cachedCount){this.pGeo.setDrawRange(0,n);this.cachedCount=n;}
+      for(let i=0;i<n;i++){const s=this.seeds[i],h=(s.z+this.clock*.1*(.5+s.sp))%1.25;
+        const a=s.a+this.clock*s.sp*(.4+.5*S.spin),rad=s.r*(1-h*.22)+this.burst*.45;
+        this.pPos[i*3]=Math.cos(a)*rad;this.pPos[i*3+1]=Math.sin(a)*rad;this.pPos[i*3+2]=h-.08;}
+      if(n)this.pGeo.attributes.position.needsUpdate=true;
+      this.pMat.opacity=clamp(.5+.3*S.glow,0,1);this.pMat.size=.045+.05*this.burst;
+      this.ring.visible=S.ring;this.ring.rotation.z-=d*.25;
+      const rs=S.size*1.06*(1+.05*e);this.ring.scale.set(rs,rs,1);
+      this.ringMat.opacity=.3+.25*S.glow+.3*this.burst;
+      const ss=S.size*1.15*(1+S.height*.3);this.shadow.scale.set(ss,ss,1);
+      this.shMat.opacity=.38/(1+S.height*1.3);
+    }
+  });
+
+  AFRAME.registerComponent('preview-env',{
+    init(){
+      const grp=new T.Group();
+      const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+      const g=x.createRadialGradient(256,256,10,256,256,250);
+      g.addColorStop(0,'rgba(72,28,72,.9)');g.addColorStop(.6,'rgba(48,18,50,.5)');g.addColorStop(1,'rgba(30,10,32,0)');
+      x.fillStyle=g;x.fillRect(0,0,512,512);
+      this.fTex=new T.CanvasTexture(c);this.fGeo=new T.CircleGeometry(2.7,64);
+      this.fMat=new T.MeshBasicMaterial({map:this.fTex,transparent:true,depthWrite:false});
+      const floor=new T.Mesh(this.fGeo,this.fMat);floor.position.z=-.003;grp.add(floor);
+      this.mkTex=new T.TextureLoader().load(APP.markerURL);
+      this.mkMat=new T.MeshBasicMaterial({map:this.mkTex});this.mkGeo=new T.PlaneGeometry(1,1.414);
+      const card=new T.Mesh(this.mkGeo,this.mkMat);card.position.z=.001;grp.add(card);
+      const N=130,pos=new Float32Array(N*3),col=new Float32Array(N*3),R=mulberry(42);
+      const pal=[new T.Color('#f5b942'),new T.Color('#ff4fd8'),new T.Color('#a06bff'),new T.Color('#ff2e63')];
+      for(let i=0;i<N;i++){const a=R()*6.28,r=.8+R()*2;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=Math.sin(a)*r;pos[i*3+2]=.15+R()*2.3;
+        const cc=pal[(R()*4)|0];col[i*3]=cc.r;col[i*3+1]=cc.g;col[i*3+2]=cc.b;}
+      this.bGeo=new T.BufferGeometry();this.bGeo.setAttribute('position',new T.BufferAttribute(pos,3));
+      this.bGeo.setAttribute('color',new T.BufferAttribute(col,3));
+      const bc=document.createElement('canvas');bc.width=bc.height=64;const bx=bc.getContext('2d');
+      const bg=bx.createRadialGradient(32,32,1,32,32,30);bg.addColorStop(0,'rgba(255,255,255,1)');bg.addColorStop(1,'rgba(255,255,255,0)');
+      bx.fillStyle=bg;bx.fillRect(0,0,64,64);this.bTex=new T.CanvasTexture(bc);
+      this.bMat=new T.PointsMaterial({size:.06,map:this.bTex,transparent:true,opacity:.5,vertexColors:true,blending:T.AdditiveBlending,depthWrite:false});
+      this.bokeh=new T.Points(this.bGeo,this.bMat);this.bokeh.frustumCulled=false;grp.add(this.bokeh);
+      this.el.setObject3D('env',grp);
+    },
+    tick(t,dt){if(!RM&&this.bokeh)this.bokeh.rotation.z+=Math.min(dt||16,50)/1000*.03;}
+  });
+
+  AFRAME.registerComponent('camera-rig',{
+    tick(t,dt){
+      if(APP.mode==='ar')return;
+      const d=Math.min(dt||16,50)/1000,v=APP.view;
+      if(!RM&&performance.now()-v.lastTouch>4000)v.yaw+=d*.06;
+      v.yaw+=v.vy*d;v.pitch=clamp(v.pitch+v.vp*d,8,58);
+      v.vy*=Math.pow(.06,d);v.vp*=Math.pow(.06,d);
+      const tt=$('turntable');if(tt&&tt.object3D)tt.object3D.rotation.y=v.yaw;
+      const pr=v.pitch*Math.PI/180;
+      this.el.object3D.position.set(0,.95+v.dist*Math.sin(pr),v.dist*Math.cos(pr));
+      this.el.object3D.rotation.set(-pr,0,0);
+    }
+  });
+}
+
+const LIGHTS=
+ '<a-entity light="type:ambient;color:#9a7aa0;intensity:0.7"></a-entity>'+
+ '<a-entity light="type:directional;color:#ffe2c4;intensity:1.1" position="2 4 3"></a-entity>'+
+ '<a-entity light="type:point;color:#ff2e63;intensity:1.6;decay:0;distance:12" position="-1.5 1.2 -1"></a-entity>'+
+ '<a-entity light="type:point;color:#f5b942;intensity:1.2;decay:0;distance:9" position="1.2 0.6 1.4"></a-entity>'+
+ '<a-entity light="type:point;color:#ff4fd8;intensity:0.8;decay:0;distance:10" position="0 2.4 -1.6"></a-entity>';
+const SCENE_ATTRS=' embedded loading-screen="enabled:false" vr-mode-ui="enabled:false" keyboard-shortcuts="enabled:false"'+
+ ' device-orientation-permission-ui="enabled:false" renderer="antialias:true;alpha:true;colorManagement:true"';
+
+function disposeScene(sc){
+  if(!sc)return;
+  try{sc.object3D.traverse(o=>{
+    if(o.geometry)o.geometry.dispose();
+    const m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(mm=>{
+      for(const k in mm){const v=mm[k];if(v&&v.isTexture)v.dispose();}
+      mm.dispose();});}
+  });}catch(e){}
+  const r=sc.renderer;
+  try{sc.parentNode&&sc.parentNode.removeChild(sc);}catch(e){}
+  try{if(r){r.setAnimationLoop(null);r.dispose();r.forceContextLoss();}}catch(e){}
+}
+function buildPreviewScene(){
+  disposeScene(APP.previewScene);APP.previewScene=null;APP.previewReady=false;
+  $('boot').classList.remove('hide','err');$('bootMsg').textContent='Зажигаем сердце…';
+  if(!window.AFRAME){bootFail('Не загрузилась 3D-библиотека. Нужен интернет при первом открытии. Открытка и шаги ниже работают.');return;}
+  registerComponents();
+  const html='<a-scene'+SCENE_ATTRS+'>'+
+    '<a-entity id="camRig" camera-rig><a-camera position="0 0 0" look-controls="enabled:false" wasd-controls="enabled:false"></a-camera></a-entity>'+
+    LIGHTS+
+    '<a-entity id="turntable" position="0 0.95 0"><a-entity id="previewRoot" rotation="-90 0 0" preview-env>'+
+    '<a-entity id="heartRig" heart-assembly></a-entity></a-entity></a-entity></a-scene>';
+  $('stage').insertAdjacentHTML('afterbegin',html);
+  const sc=$('stage').querySelector('a-scene');APP.previewScene=sc;
+  let done=false;
+  sc.addEventListener('loaded',()=>{
+    if(done)return;done=true;APP.previewReady=true;
+    try{sc.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));}catch(e){}
+    $('boot').classList.add('hide');
+    updateBanner();
+    setTimeout(()=>{const h=$('heartRig');const a=h&&h.components['heart-assembly'];if(a)a.doBurst();},350);
+    setTimeout(prepareTargets,900);
+  },{once:true});
+  setTimeout(()=>{if(!done)bootFail('3D не запустилось на этом устройстве. Обнови страницу или открой в Chrome. Открытка и шаги ниже работают.');},14000);
+}
+function bootFail(msg){
+  $('boot').classList.add('err');$('bootMsg').textContent='Живой пример недоступен';
+  $('bootErr').innerHTML='';
+  const p=document.createElement('div');p.textContent=msg;
+  const b=document.createElement('button');b.className='btn btn-primary';b.style.marginTop='12px';b.textContent='Обновить страницу';
+  b.onclick=()=>location.reload();
+  $('bootErr').appendChild(p);$('bootErr').appendChild(b);
+}
+function buildARScene(){
+  return new Promise((resolve,reject)=>{
+    const html='<a-scene'+SCENE_ATTRS+
+      ' mindar-image="imageTargetSrc:'+APP.targetURL+';autoStart:false;maxTrack:1;uiLoading:no;uiScanning:no;uiError:no;'+
+      'filterMinCF:0.0001;filterBeta:0.001;warmupTolerance:3;missTolerance:8">'+
+      '<a-camera position="0 0 0" look-controls="enabled:false" wasd-controls="enabled:false"></a-camera>'+
+      LIGHTS+
+      '<a-entity id="arAnchor" mindar-image-target="targetIndex:0"><a-entity id="heartRig" heart-assembly></a-entity></a-entity>'+
+      '</a-scene>';
+    $('arStage').insertAdjacentHTML('afterbegin',html);
+    const sc=$('arStage').querySelector('a-scene');APP.arScene=sc;
+    let settled=false;
+    const to=setTimeout(()=>{if(!settled){settled=true;reject(new Error('scene-timeout'));}},22000);
+    sc.addEventListener('loaded',()=>{
+      if(settled)return;settled=true;clearTimeout(to);
+      try{sc.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));}catch(e){}
+      const an=$('arAnchor');
+      an.addEventListener('targetFound',onFound);
+      an.addEventListener('targetLost',onLost);
+      resolve(sc);
+    },{once:true});
+  });
+}
+
+/* ---------- подготовка камеры ---------- */
+function loadImage(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('image'));i.src=src;});}
+async function prepareTargets(){
+  if(APP.targetState==='working'||APP.targetState==='ready')return;
+  const core=window.__MIND_CORE||(window.MINDAR&&window.MINDAR.IMAGE);
+  if(!core||!core.Compiler){APP.targetState='error';updateCamState();return;}
+  APP.targetState='working';APP.targetProgress=0;updateCamState();
+  try{
+    const img=await loadImage(compileCanvas.toDataURL('image/png'));
+    const compiler=new core.Compiler();
+    const guard=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),90000));
+    await Promise.race([compiler.compileImageTargets([img],p=>{APP.targetProgress=Math.round(p);updateCamState();}),guard]);
+    const buf=await compiler.exportData();
+    APP.targetURL=URL.createObjectURL(new Blob([buf],{type:'application/octet-stream'}));
+    APP.targetState='ready';
+  }catch(e){APP.targetState='error';}
+  updateCamState();
+}
+function updateCamState(){
+  const line=$('camLine'),txt=$('camLineTxt'),bar=$('camBarI');
+  line.className='';
+  if(APP.targetState==='ready'){line.classList.add('ready');txt.textContent='Камера готова к запуску';
+    $('camTopTxt').textContent='Камера';$('s4BtnTxt').textContent='Включить камеру';$('camDiag').classList.remove('show');}
+  else if(APP.targetState==='working'){line.classList.add('work');txt.textContent='Камера готовится: '+APP.targetProgress+'%';
+    bar.style.width=APP.targetProgress+'%';$('camTopTxt').textContent=APP.targetProgress+'%';$('s4BtnTxt').textContent='Готовим камеру… '+APP.targetProgress+'%';}
+  else if(APP.targetState==='error'){line.classList.add('err');txt.textContent='Камера недоступна — почему?';
+    $('camTopTxt').textContent='Камера';$('s4BtnTxt').textContent='Включить камеру';$('camDiag').classList.add('show');}
+  else{txt.textContent='Камера: проверяем…';}
+  updateBanner();
+}
+
+/* ---------- AR ---------- */
+function onFound(){
+  if(APP.mode!=='ar')return;
+  APP.arState='found';document.body.classList.remove('ar-scanning');
+  $('arStatus').classList.add('found');$('arTxt').textContent='Сердце здесь! Настрой его снизу';
+  const h=$('heartRig'),a=h&&h.components['heart-assembly'];if(a)a.doBurst();
+  audio.chime();
+  const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+  if(APP.firstFound){APP.firstFound=false;save();updateStatuses();toast('Получилось! Это сердце видно только через телефон','ok');}
+}
+function onLost(){
+  if(APP.mode!=='ar')return;
+  APP.arState='scanning';document.body.classList.add('ar-scanning');
+  $('arStatus').classList.remove('found');$('arTxt').textContent='Наведи камеру на открытку';
+}
+async function enterAR(){
+  if(APP.mode==='ar')return;
+  if(!APP.online){toast('Камере нужен адрес https:// — сделай шаг 1','err');$('step1').scrollIntoView({behavior:RM?'auto':'smooth'});return;}
+  if(!window.AFRAME){toast('3D-библиотека не загрузилась — обнови страницу','err');return;}
+  if(APP.targetState!=='ready'){
+    if(APP.targetState==='working'){toast('Камера готовится: '+APP.targetProgress+'%. Сердце сверху уже можно крутить.');return;}
+    if(APP.targetState==='error'){$('step4').scrollIntoView({behavior:RM?'auto':'smooth'});$('camDiag').classList.add('show');return;}
+    prepareTargets();toast('Готовим камеру — прогресс в строке сверху');return;
+  }
+  audio.resume();
+  APP.mode='ar';APP.arState='starting';
+  document.body.classList.remove('mode-preview');document.body.classList.add('mode-ar','ar-scanning');
+  $('arTxt').textContent='Запускаем камеру…';$('arStatus').classList.remove('found');
+  disposeScene(APP.previewScene);APP.previewScene=null;APP.previewReady=false;
+  nudgeResize();
+  try{
+    const sc=await buildARScene();
+    const sys=sc.systems['mindar-image-system'];
+    if(!sys||typeof sys.start!=='function')throw new Error('no-system');
+    await sys.start();
+    APP.arState='scanning';$('arTxt').textContent='Наведи камеру на открытку';
+    nudgeResize();requestWake();
+  }catch(err){
+    const name=(err&&err.name)||'';
+    exitAR();
+    if(name==='NotAllowedError')toast('Камера запрещена: замочек 🔒 у адреса → разреши камеру','err');
+    else if(name==='NotFoundError')toast('Камера не найдена на этом устройстве','err');
+    else toast('Камера не запустилась. Живой пример работает — попробуй ещё раз','err');
+  }
+}
+function exitAR(){
+  if(APP.arScene){try{const s=APP.arScene.systems['mindar-image-system'];if(s&&s.stop)s.stop();}catch(e){}}
+  disposeScene(APP.arScene);APP.arScene=null;
+  APP.mode='preview';APP.arState='idle';
+  document.body.classList.add('mode-preview');document.body.classList.remove('mode-ar','ar-scanning');
+  buildPreviewScene();nudgeResize();releaseWake();
+}
+let wakeSentinel=null;
+async function requestWake(){try{if('wakeLock' in navigator)wakeSentinel=await navigator.wakeLock.request('screen');}catch(e){}}
+function releaseWake(){try{if(wakeSentinel){wakeSentinel.release();wakeSentinel=null;}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(APP.mode==='ar'||$('fsMarker').classList.contains('open')))requestWake();});
+
+/* ---------- орбита ---------- */
+function bindOrbit(){
+  const stage=$('stage');const ptrs=new Map();let pinch0=0,lastTap=0,lastXY=[0,0];
+  stage.addEventListener('pointerdown',e=>{
+    if(APP.mode==='ar'||!APP.previewReady)return;
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    try{stage.setPointerCapture(e.pointerId);}catch(err){}
+    stage.classList.add('grabbing');APP.view.lastTouch=performance.now();
+    if(ptrs.size===2){const a=[...ptrs.values()];pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!ptrs.has(e.pointerId))return;
+    const p=ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    p.x=e.clientX;p.y=e.clientY;APP.view.lastTouch=performance.now();
+    if(ptrs.size===1){APP.view.yaw+=dx*.006;APP.view.pitch=clamp(APP.view.pitch+dy*.12,8,58);APP.view.vy=dx*.22;APP.view.vp=dy*3;}
+    else if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+      if(pinch0>0)APP.view.dist=clamp(APP.view.dist*pinch0/Math.max(20,d),1.5,4.6);pinch0=d;}
+  });
+  const up=e=>{
+    if(ptrs.has(e.pointerId)&&ptrs.size===1){
+      const now=performance.now();
+      if(now-lastTap<320&&Math.hypot(e.clientX-lastXY[0],e.clientY-lastXY[1])<30){
+        APP.view.yaw=.5;APP.view.pitch=24;APP.view.dist=2.7;APP.view.vy=APP.view.vp=0;toast('Вид сброшен');}
+      lastTap=now;lastXY=[e.clientX,e.clientY];}
+    ptrs.delete(e.pointerId);if(!ptrs.size)stage.classList.remove('grabbing');
+  };
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  stage.addEventListener('wheel',e=>{if(APP.mode==='ar'||!APP.previewReady)return;e.preventDefault();
+    APP.view.dist=clamp(APP.view.dist*(1+e.deltaY*.001),1.5,4.6);APP.view.lastTouch=performance.now();},{passive:false});
+}
+
+/* ---------- снимок ---------- */
+function snapshot(){
+  const sc=activeScene();
+  if(!sc){toast('Сцена ещё не готова');return;}
+  const gl=sc.renderer.domElement;
+  sc.renderer.render(sc.object3D,sc.camera);
+  const W=Math.min(1600,gl.width),H=Math.round(W*gl.height/Math.max(1,gl.width));
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const video=APP.mode==='ar'?sc.querySelector('video'):null;
+  if(video&&video.videoWidth){
+    const s=Math.max(W/video.videoWidth,H/video.videoHeight),vw=video.videoWidth*s,vh=video.videoHeight*s;
+    x.drawImage(video,(W-vw)/2,(H-vh)/2,vw,vh);
+  }else{
+    const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2b1029');g.addColorStop(.5,'#1b0c19');g.addColorStop(1,'#120812');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    const rg=x.createRadialGradient(W*.3,H*.25,10,W*.3,H*.25,W*.6);
+    rg.addColorStop(0,'rgba(255,46,99,.18)');rg.addColorStop(1,'rgba(255,46,99,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
+  }
+  x.drawImage(gl,0,0,W,H);
+  const bar=x.createLinearGradient(0,H-90,0,H);bar.addColorStop(0,'rgba(10,4,10,0)');bar.addColorStop(1,'rgba(10,4,10,.75)');
+  x.fillStyle=bar;x.fillRect(0,H-90,W,90);
+  x.fillStyle='#ffd98a';x.font='italic '+Math.round(W*.024)+'px Georgia,serif';x.textAlign='left';
+  x.fillText('Тайное сердце ♥ '+new Date().toLocaleDateString('ru-RU'),Math.round(W*.03),H-Math.round(W*.025));
+  c.toBlob(async blob=>{
+    if(!blob){toast('Не удалось создать снимок','err');return;}
+    const file=new File([blob],'tajnoe-serdce.png',{type:'image/png'});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Тайное сердце'});toast('Снимок отправлен','ok');return;}}catch(e){if(e&&e.name==='AbortError')return;}
+    downloadBlob(blob,'tajnoe-serdce.png');toast('Снимок сохранён','ok');
+  },'image/png');
+}
+
+/* ---------- файлы ---------- */
+function markStep2(){if(!APP.step2done){APP.step2done=true;save();updateStatuses();}}
+function downloadMarker(){markerCanvas.toBlob(b=>{downloadBlob(b,'otkrytka-klyuch.png');toast('Открытка сохранена','ok');markStep2();},'image/png');}
+function printMarker(){
+  const w=window.open('','_blank');
+  if(!w){toast('Браузер заблокировал окно печати — разреши всплывающие окна','err');return;}
+  w.document.write('<!DOCTYPE html><html><head><title>Открытка-ключ</title><style>@page{size:105mm 148mm;margin:0}html,body{margin:0;padding:0}img{width:105mm;height:148mm;display:block}</style></head><body><img src="'+APP.markerURL+'" onload="setTimeout(function(){window.print()},120)"></body></html>');
+  w.document.close();markStep2();
+}
+async function downloadPage(){
+  let html='';
+  try{const r=await fetch(location.href);if(r.ok)html=await r.text();}catch(e){}
+  if(!html||html.length<500)html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  downloadBlob(new Blob([html],{type:'text/html'}),'index.html');
+  toast('Файл сохранён. Теперь — способ А или Б выше','ok');
+}
+function copyLink(){
+  const url=location.href;
+  const done=()=>toast('Ссылка скопирована — отправь её себе на телефон','ok');
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){toast('Скопируй ссылку из адресной строки','err');}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(fb);else fb();
+}
+function openFS(){$('fsMarker').classList.add('open');markStep2();
+  try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}
+  requestWake();}
+function closeFS(){$('fsMarker').classList.remove('open');
+  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
+  if(APP.mode!=='ar')releaseWake();}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('fsMarker').classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFS();});
+
+/* ---------- статусы ---------- */
+function setChip(el,state,txt){el.className='stchip'+(state?' '+state:'');
+  el.innerHTML=state==='done'?'<svg class="ic"><use href="#i-check"/></svg>готово':txt;}
+function updateStatuses(){
+  setChip($('st1'),APP.online?'done':'now',APP.online?'':'сейчас здесь');
+  setChip($('st2'),APP.step2done?'done':'',APP.step2done?'':'ждёт');
+  setChip($('st3'),APP.mobile?'done':'',APP.mobile?'':'ждёт');
+  setChip($('st4'),!APP.firstFound?'done':'',!APP.firstFound?'':'финал');
+  document.querySelectorAll('#navSteps a').forEach(a=>{
+    const n=+a.dataset.step;const done=(n===1&&APP.online)||(n===2&&APP.step2done)||(n===3&&APP.mobile)||(n===4&&!APP.firstFound);
+    a.classList.toggle('done',done);a.querySelector('i').textContent=done?'✓':n;});
+  $('step1').classList.toggle('now',!APP.online);
+  $('chipNet').className=APP.online?'good':'bad';
+  $('chipNetTxt').textContent=APP.online?'Страница в интернете — отлично':'Нужен шаг 1 (интернет-адрес)';
+  $('chipDev').className=APP.mobile?'good':'';
+  $('chipDevTxt').textContent=APP.mobile?'Ты на телефоне':'Ты на компьютере';
+  $('chipDev').querySelector('use').setAttribute('href',APP.mobile?'#i-phone':'#i-pc');
+  $('s4hint').innerHTML=APP.online
+    ?(APP.mobile?'Ты уже на телефоне и в интернете — можно нажимать.':'Этот шаг обычно делают на телефоне. Можно попробовать и с веб-камерой ноутбука — наведи её на открытку.')
+    :'<svg class="ic" style="width:13px;height:13px;vertical-align:-2px"><use href="#i-lock"/></svg> Кнопка заработает после шага 1 — когда у страницы будет адрес https://…';
+}
+function updateBanner(){
+  const b=$('readyBanner');
+  if(!APP.previewReady&&!APP.online){b.classList.add('show','warn');
+    $('rbText').innerHTML='Камере нужен интернет-адрес — <b>сделай шаг 1</b>, это три минуты.';
+    $('rbBtnTxt').textContent='Перейти к шагу 1';b.dataset.act='step1';return;}
+  if(!APP.previewReady){b.classList.remove('show');return;}
+  b.classList.add('show');b.classList.remove('warn','info');
+  if(APP.online&&APP.mobile){
+    $('rbText').innerHTML='♥ <b>Всё готово!</b> Положи открытку в комнате, нажми кнопку и наведи камеру.';
+    $('rbBtnTxt').textContent='Показать сердце';b.dataset.act='ar';
+  }else if(APP.online){
+    b.classList.add('info');
+    $('rbText').innerHTML='Страница в интернете ✓. Открой её на телефоне — <b>QR-код в шаге 3</b>. Или попробуй с веб-камерой ноутбука.';
+    $('rbBtnTxt').textContent='Попробовать с веб-камерой';b.dataset.act='ar';
+  }else{
+    b.classList.add('warn');
+    $('rbText').innerHTML='Сердце уже живое — крути его мышкой ↗. Для камеры нужен интернет-адрес: <b>шаг 1</b>.';
+    $('rbBtnTxt').textContent='Перейти к шагу 1';b.dataset.act='step1';
+  }
+}
+
+/* ---------- панель ---------- */
+const SLIDERS=[['sSize','size','vSize',v=>Math.round(v*100)+'%'],
+  ['sHeight','height','vHeight',v=>'≈'+Math.round(v*10.5)+' см'],
+  ['sBpm','bpm','vBpm',v=>Math.round(v)+' уд/мин'],
+  ['sParticles','particles','vParticles',v=>Math.round(v)+' шт'],
+  ['sGlow','glow','vGlow',v=>Math.round(v*100)+'%'],
+  ['sSpin','spin','vSpin',v=>Math.round(v*100)+'%']];
+function paintRange(inp){const p=(inp.value-inp.min)/(inp.max-inp.min)*100;inp.style.setProperty('--p',p+'%');}
+function burst(){const h=$('heartRig');const a=h&&h.components&&h.components['heart-assembly'];if(a)a.doBurst();}
+function refreshUI(){
+  for(const[id,key,out,fmt]of SLIDERS){const inp=$(id);inp.value=APP.settings[key];paintRange(inp);$(out).textContent=fmt(+inp.value);}
+  document.querySelectorAll('.sw').forEach(b=>{const on=b.dataset.c===APP.settings.color;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
+  $('tMini').checked=APP.settings.mini;$('tRing').checked=APP.settings.ring;
+  const sb=$('btnSound');sb.classList.toggle('on',APP.soundOn);sb.setAttribute('aria-pressed',APP.soundOn);
+  sb.title='Звук: '+(APP.soundOn?'включён':'выключен');
+  sb.innerHTML='<svg class="ic"><use href="#i-'+(APP.soundOn?'snd':'mute')+'"/></svg>';
+}
+function bindUI(){
+  for(const[id,key,out,fmt]of SLIDERS){const inp=$(id);
+    inp.addEventListener('input',()=>{APP.settings[key]=+inp.value;paintRange(inp);$(out).textContent=fmt(+inp.value);save();});}
+  const sw=$('swatches');
+  COLORS.forEach(([c,name])=>{const b=document.createElement('button');b.className='sw';b.dataset.c=c;b.title=name;
+    b.setAttribute('role','radio');b.setAttribute('aria-label',name);
+    b.style.background='radial-gradient(circle at 35% 30%, #ffffff55, transparent 45%), '+c;b.style.color=c;
+    b.addEventListener('click',()=>{APP.settings.color=c;save();refreshUI();audio.click();burst();});
+    sw.appendChild(b);});
+  [['tMini','mini'],['tRing','ring']].forEach(([id,key])=>
+    $(id).addEventListener('change',e=>{APP.settings[key]=e.target.checked;save();audio.click();}));
+  $('btnReset').addEventListener('click',()=>{Object.assign(APP.settings,DEFAULTS);save();refreshUI();audio.click();toast('Вернул как было');});
+  $('btnRandom').addEventListener('click',()=>{const R=Math.random;
+    Object.assign(APP.settings,{color:COLORS[(R()*COLORS.length)|0][0],bpm:Math.round(50+R()*50),
+      size:+(0.45+R()*.55).toFixed(2),height:+(0.35+R()*.55).toFixed(2),particles:Math.round((120+R()*400)/10)*10,
+      glow:+(0.6+R()).toFixed(2),spin:+(R()*1.2).toFixed(2)});
+    save();refreshUI();audio.click();burst();toast('Новый вариант сердца','ok');});
+  $('btnShot').addEventListener('click',()=>{audio.click();snapshot();});
+  $('btnSound').addEventListener('click',()=>{APP.soundOn=!APP.soundOn;audio.resume();audio.setMuted(!APP.soundOn);save();refreshUI();
+    toast(APP.soundOn?'Звук включён':'Звук выключен');});
+  $('btnCamTop').addEventListener('click',()=>{audio.click();enterAR();});
+  $('btnStart4').addEventListener('click',()=>{audio.click();enterAR();});
+  $('rbBtn').addEventListener('click',()=>{audio.click();
+    if($('readyBanner').dataset.act==='step1')$('step1').scrollIntoView({behavior:RM?'auto':'smooth'});else enterAR();});
+  $('btnExit').addEventListener('click',()=>{audio.click();exitAR();});
+  $('btnRetry').addEventListener('click',()=>{APP.targetState='idle';updateCamState();prepareTargets();});
+  $('fileTargets').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+    APP.targetURL=URL.createObjectURL(f);APP.targetState='ready';updateCamState();toast('Файл принят — камера готова','ok');});
+  $('btnDlPage').addEventListener('click',()=>{audio.click();downloadPage();});
+  $('btnMkPng').addEventListener('click',()=>{audio.click();downloadMarker();});
+  $('btnMkPrint').addEventListener('click',()=>{audio.click();printMarker();});
+  $('btnMkFs').addEventListener('click',()=>{audio.click();openFS();});
+  $('fsExit').addEventListener('click',closeFS);
+  $('btnCopy').addEventListener('click',()=>{audio.click();copyLink();});
+  window.addEventListener('resize',()=>{const sc=activeScene();if(sc){try{sc.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));}catch(e){}}});
+}
+function bindScroll(){
+  const steps=[].slice.call(document.querySelectorAll('.step'));
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+    steps.forEach(s=>io.observe(s));
+    const spy=new IntersectionObserver(es=>es.forEach(en=>{
+      if(en.isIntersecting)document.querySelectorAll('#navSteps a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+en.target.id));
+    }),{rootMargin:'-40% 0px -55% 0px'});
+    ['step1','step2','step3','step4'].forEach(id=>spy.observe($(id)));
+  }else steps.forEach(s=>s.classList.add('in'));
+  if(!RM){let tick=false;
+    addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;
+      $('bgA').style.transform='translateY('+(-y*.04)+'px)';$('bgH').style.transform='translateY('+(-y*.09)+'px)';});},{passive:true});}
+}
+
+/* ---------- старт ---------- */
+function boot(){
+  buildMarker();paintQR();bindUI();refreshUI();bindOrbit();bindScroll();updateStatuses();updateCamState();
+  buildPreviewScene();
+  if(!window.AFRAME)prepareTargets();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+</body>
+</html>
